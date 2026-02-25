@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* TLH Brand Colors */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  
+  /* TLH Custom Colors */
+  --color-navy: #1e3a5f;
+  --color-gold: #c9a227;
+  --color-cream: #f5f0e8;
+  
+  /* Shadcn theme mappings */
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+:root {
+  --radius: 0.625rem;
+  
+  /* TLH Light Theme - Cream background, Navy primary, Gold accent */
+  --background: #f5f0e8;
+  --foreground: #1e3a5f;
+  --card: #ffffff;
+  --card-foreground: #1e3a5f;
+  --popover: #ffffff;
+  --popover-foreground: #1e3a5f;
+  --primary: #1e3a5f;
+  --primary-foreground: #f5f0e8;
+  --secondary: #e8e3db;
+  --secondary-foreground: #1e3a5f;
+  --muted: #e8e3db;
+  --muted-foreground: #5a6a7a;
+  --accent: #c9a227;
+  --accent-foreground: #1e3a5f;
+  --destructive: #dc2626;
+  --border: #d4cfc5;
+  --input: #d4cfc5;
+  --ring: #c9a227;
+  --chart-1: #1e3a5f;
+  --chart-2: #c9a227;
+  --chart-3: #2d4a6f;
+  --chart-4: #d4b337;
+  --chart-5: #3d5a7f;
+  --sidebar: #1e3a5f;
+  --sidebar-foreground: #f5f0e8;
+  --sidebar-primary: #c9a227;
+  --sidebar-primary-foreground: #1e3a5f;
+  --sidebar-accent: #2d4a6f;
+  --sidebar-accent-foreground: #f5f0e8;
+  --sidebar-border: #2d4a6f;
+  --sidebar-ring: #c9a227;
+}
+
+.dark {
+  /* TLH Dark Theme - Navy background, Cream foreground, Gold accent */
+  --background: #0f1d2f;
+  --foreground: #f5f0e8;
+  --card: #1e3a5f;
+  --card-foreground: #f5f0e8;
+  --popover: #1e3a5f;
+  --popover-foreground: #f5f0e8;
+  --primary: #f5f0e8;
+  --primary-foreground: #1e3a5f;
+  --secondary: #2d4a6f;
+  --secondary-foreground: #f5f0e8;
+  --muted: #2d4a6f;
+  --muted-foreground: #a0b0c0;
+  --accent: #c9a227;
+  --accent-foreground: #1e3a5f;
+  --destructive: #ef4444;
+  --border: #2d4a6f;
+  --input: #2d4a6f;
+  --ring: #c9a227;
+  --chart-1: #c9a227;
+  --chart-2: #f5f0e8;
+  --chart-3: #d4b337;
+  --chart-4: #e0dbd1;
+  --chart-5: #e5c547;
+  --sidebar: #0f1d2f;
+  --sidebar-foreground: #f5f0e8;
+  --sidebar-primary: #c9a227;
+  --sidebar-primary-foreground: #0f1d2f;
+  --sidebar-accent: #1e3a5f;
+  --sidebar-accent-foreground: #f5f0e8;
+  --sidebar-border: #2d4a6f;
+  --sidebar-ring: #c9a227;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* TLH Utility Classes */
+@layer utilities {
+  .text-navy {
+    color: #1e3a5f;
+  }
+  .text-gold {
+    color: #c9a227;
+  }
+  .text-cream {
+    color: #f5f0e8;
+  }
+  .bg-navy {
+    background-color: #1e3a5f;
+  }
+  .bg-gold {
+    background-color: #c9a227;
+  }
+  .bg-cream {
+    background-color: #f5f0e8;
+  }
+  .border-navy {
+    border-color: #1e3a5f;
+  }
+  .border-gold {
+    border-color: #c9a227;
+  }
+  .border-cream {
+    border-color: #f5f0e8;
+  }
+}
